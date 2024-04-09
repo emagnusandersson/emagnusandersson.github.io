@@ -4,7 +4,7 @@
 <style type="text/css">
 html,body { margin:0;padding:0 }
 </style>
-<script src='https://code.jquery.com/jquery-latest.js'></script>
+<!--<script src='https://code.jquery.com/jquery-latest.js'></script>-->
 <script  language="Javascript">
 
   // python -m http.server 8000
@@ -48,21 +48,49 @@ function imageLoadedEvent(){
   }
 }
 
+globalThis.gThis=globalThis;
+gThis.createElement=function(str){ return document.createElement(str); }
+EventTarget.prototype.on=function(){ this.addEventListener.apply(this, [...arguments]); return this; }
+Element.prototype.prop=function(prop, value) {
+  if(!prop) return;
+  if(typeof prop=='string') {
+    if(arguments.length<2) return this[prop];
+    prop=Object.fromEntries([[prop,value]])
+  }
+  for(var key in prop) {
+    var val=prop[key]
+    if(val===undefined) this.removeAttribute(key);
+    else this[key]=val;
+  }
+  return this;
+}
+Element.prototype.css=function(style, value) {
+  if(!style) return;
+  if(typeof style=='string') {
+    if(arguments.length<2) return this.style[style];
+    this.style[style]=value; return this;
+  }
+  for(var key in style) { this.style[key]=style[key];}
+  for(var key in style) { this.style.setProperty[key]=style[key];}
+  return this;
+}
+Node.prototype.myAppend=function(){ this.append.apply(this, [...arguments]); return this; }
+
 function stopFilm(){  if(typeof timer!='undefined') clearTimeout(timer); boTimerOn=0;  }
 function startFilm(){  boTimerOn=1; timerEvent();  }
-function setNextImg(){  var ind=Number($inp.val())+1;  	setImg(ind);  }
-function setPrevImg(){  var ind=$inp.val()-1;  	setImg(ind); }
+function setNextImg(){  var ind=Number(inp.value)+1;  	setImg(ind);  }
+function setPrevImg(){  var ind=inp.value-1;  	setImg(ind); }
 function setImg(ind){
   ind=Number(ind); if(isNaN(ind)) ind=0;
   if(ind<0) ind=nIm-1;  else if(ind>=nIm) ind=0;
-  $img.prop({src:folder+"/pict"+zeroFill(ind,3)+".png"});
-  $inp.val(ind);
+  img.prop({src:folder+"/pict"+zeroFill(ind,3)+".png"});
+  inp.value=ind;
 }
 window.onload = function() { 
-  $body=$('body');
+  var elBody=document.body;
   //folder=getParameterByName('film');
   //nIm=getParameterByName('n');
-  if('film' in urlParams && 'n' in urlParams) ; else { $body.append('"film" and "n" parameters in the query string must be set'); return;}
+  if('film' in urlParams && 'n' in urlParams) ; else { elBody.myAppend('"film" and "n" parameters in the query string must be set'); return;}
   folder=urlParams.film;
   nIm=urlParams.n;
   
@@ -70,18 +98,18 @@ window.onload = function() {
   var resetFile=folder+'/pict000.png';
   timer=null; boTimerOn=0; time=0;
 
-  var $label=$('<p>').append('Move mouse over image to auto-play');
-  $img=$('<img>').mouseover(startFilm).mouseout(stopFilm).on('load',imageLoadedEvent);
-  $img.prop({src:resetFile}).css({display:'block'}); 
-  //$img.error(function(){ $img.prop({src:resetFile});});
+  var label=createElement('p').myAppend('Move mouse over image to auto-play');
+  img=createElement('img').on('mouseover', startFilm).on('mouseout', stopFilm).on('load',imageLoadedEvent);
+  img.prop({src:resetFile}).css({display:'block'}); 
+  //img.error(function(){ img.prop({src:resetFile});});
 
-  $inp=$('<input type=text>').prop({value:0,step:1}).css({width:'3em'});
-  $inp.keypress( function(e){ if(e.which==13) setImg($inp.val());} );
+  inp=createElement('input').prop({type:'text', value:0, step:1}).css({width:'3em'});
+  inp.on('keypress', function(e){ if(e.which==13) setImg(inp.value);} );
 
-  $prev=$('<button>').append('Prev').click(setPrevImg);
-  $next=$('<button>').append('Next').click(setNextImg);
+  prev=createElement('button').myAppend('Prev').on('click', setPrevImg);
+  next=createElement('button').myAppend('Next').on('click', setNextImg);
 
-  $body.append($label,$img,$prev,$inp,$next);
+  elBody.myAppend(label,img,prev,inp,next);
 }
 </script> 
 </head>

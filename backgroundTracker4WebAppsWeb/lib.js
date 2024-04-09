@@ -79,7 +79,7 @@ app.pad2=function(n) {return (n<10?'0':'')+n;}
 app.isNumber=function(n) { return !isNaN(parseFloat(n)) && isFinite(n);}
 app.sign=function(val){if(val<0) return -1; else if(val>0) return 1; else return 0;}
 
-app.bound=function(value, opt_min, opt_max) {
+app.clamp=function(value, opt_min, opt_max) {
   if (opt_min != null) value = Math.max(value, opt_min);
   if (opt_max != null) value = Math.min(value, opt_max);
   return value;

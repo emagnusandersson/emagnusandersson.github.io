@@ -73,7 +73,7 @@ var extend=function(out) {
 };
 
 /*******************************************************************************************************************
- * DOM handling (non-jQuery)
+ * DOM handling
  *******************************************************************************************************************/
 
 var findPos=function(el) {
@@ -246,26 +246,6 @@ var isVisible=function(el) {
   return !!( el.offsetWidth || el.offsetHeight || el.getClientRects().length );
 }
 
-//
-// JQuery extentions
-//
-/*
-$.fn.push = function(selector) {
-    Array.prototype.push.apply(this, $.makeArray($(selector)));
-    return this;
-};*/
-//$.fn.pushOne = function(selector){
-    //Array.prototype.push.apply(this, $.makeArray($(selector)));
-    //return this;
-//};
-//$.fn.push = function(){
-  //for(var i=0; i<arguments.length; i++){
-    //this.pushOne(arguments[i]);
-  //}
-  //return this;
-//}
-//$.fn.visible = function() {    return this.css('visibility', 'visible');  };
-//$.fn.invisible = function() {    return this.css('visibility', 'hidden');  };
 
 
 

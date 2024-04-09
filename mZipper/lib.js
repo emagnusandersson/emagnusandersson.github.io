@@ -1,4 +1,6 @@
 
+globalThis.gThis=globalThis;
+
 boBrowser=(typeof window != 'undefined' && window.document);
 
 thisChanged=function(func,selfT){return function(){return func.apply(selfT,arguments);}}
@@ -44,7 +46,7 @@ isAlpha=function(star){  var regEx = /^[a-zA-Z0-9]+$/;  return str.match(regEx);
 String.prototype.trim = function() { return this.replace(/^\s+|\s+$/g,"");}
 
 arrArrange=function(arrV,arrI){
-  var arrNew=[]; if(typeof arrV=='String') arrNew='';
+  var arrNew=[]; if(typeof arrV=='string') arrNew='';
   //for(var i=0;i<arrI.length;i++){    arrNew.push(arrV[arrI[i]]);    }
   for(var i=0;i<arrI.length;i++){    arrNew[i]=arrV[arrI[i]];    }
   return arrNew;
@@ -228,7 +230,7 @@ randomHash=function(){ return Math.random().toString(36).slice(2)+Math.random().
 isNumber=function(n) { return !isNaN(parseFloat(n)) && isFinite(n);}
 sign=function(val){if(val<0) return -1; else if(val>0) return 1; else return 0;}
 
-bound=function(value, opt_min, opt_max) {
+clamp=function(value, opt_min, opt_max) {
   if (opt_min != null) value = Math.max(value, opt_min);
   if (opt_max != null) value = Math.min(value, opt_max);
   return value;
